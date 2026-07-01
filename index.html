@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>⚡ JulyOffersMoons · TAB OFFERS 🔥</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0b2e 30%, #2d1b4e 60%, #0a0a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .offer-card {
+            background: rgba(15, 10, 30, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(180, 130, 255, 0.5);
+            padding: 2rem 1.8rem;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(170, 120, 255, 0.3) inset, 0 0 50px rgba(138, 43, 226, 0.4);
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #c77dff, #ff6b9d, #ffd166);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.2rem;
+        }
+        h1 i {
+            font-size: 2rem;
+            color: #e0aaff;
+            filter: drop-shadow(0 0 8px #c77dff);
+            -webkit-text-fill-color: #e0aaff;
+        }
+        .sub-head {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #d4b8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px dashed rgba(180, 130, 255, 0.5);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .sub-head .badge {
+            background: #ff6b9d22;
+            border: 1px solid #ff6b9d;
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 0.8rem;
+            color: #ffb3c6;
+        }
+
+        /* TAB INDICATOR */
+        .tab-indicator-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .tab-nav-arrow {
+            background: rgba(180, 130, 255, 0.2);
+            border: 1px solid #b47aff;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            color: #e0aaff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tab-nav-arrow:hover {
+            background: #b47aff44;
+            box-shadow: 0 0 12px #c77dff;
+        }
+        .tab-dots {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tab-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #2a1548;
+            border: 1.5px solid #9d4edd55;
+            color: #b47aff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tab-dot:hover {
+            border-color: #ffd166;
+            color: #ffd166;
+        }
+        .tab-dot.active {
+            background: linear-gradient(135deg, #ff6b9d, #c77dff);
+            border-color: #ffd166;
+            color: #fff;
+            box-shadow: 0 0 18px #ff6b9d;
+            transform: scale(1.15);
+            font-size: 0.8rem;
+        }
+        .tab-dot.used-tab {
+            border-color: #06d6a0;
+            box-shadow: 0 0 8px #06d6a055;
+        }
+
+        .current-tab-info {
+            text-align: center;
+            color: #ffd166;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .current-tab-info span {
+            background: #1a0b2e;
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px solid #ffd16655;
+        }
+
+        /* 2 LINKS DISPLAY */
+        .link-pair-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .link-card {
+            background: linear-gradient(135deg, #1e1040, #2a1548);
+            border: 2px solid #9d4edd66;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 350px;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .link-card:hover {
+            border-color: #ffd166;
+            box-shadow: 0 0 20px #ff6b9d55;
+            transform: translateY(-3px);
+        }
+        .link-card.clicked-card {
+            border-color: #06d6a0 !important;
+            box-shadow: 0 0 18px #06d6a0 !important;
+            background: linear-gradient(135deg, #0d5240, #073b2e);
+        }
+        .link-card .card-icon {
+            font-size: 2rem;
+            color: #ffb3c6;
+            filter: drop-shadow(0 0 6px #ff6b9d);
+        }
+        .link-card.clicked-card .card-icon {
+            color: #ffea9f;
+        }
+        .link-card .card-label {
+            color: #f0d6ff;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .link-card .card-counter {
+            background: #1a0b2e;
+            border-radius: 20px;
+            padding: 2px 14px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #ffd166;
+            border: 1px solid #ffb347;
+        }
+        .link-card .card-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b9d;
+            color: #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px #ff6b9d;
+        }
+        .random-badge {
+            background: linear-gradient(135deg, #ff9800, #f44336);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 8px #ff9800;
+            }
+            50% {
+                box-shadow: 0 0 20px #ff9800, 0 0 30px #f44336;
+            }
+        }
+
+        /* CONTROLS */
+        .settings-panel {
+            background: rgba(40, 20, 70, 0.5);
+            border-radius: 20px;
+            padding: 12px 18px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #b47aff44;
+        }
+        .settings-panel label {
+            color: #e0aaff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .settings-panel input {
+            width: 60px;
+            padding: 7px 10px;
+            border-radius: 30px;
+            border: 2px solid #c77dff;
+            background: #1a0b2e;
+            color: #ffd166;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            outline: none;
+        }
+        .settings-panel input:focus {
+            border-color: #ffd166;
+            box-shadow: 0 0 12px #ffd16655;
+        }
+        .save-btn {
+            background: linear-gradient(135deg, #06d6a0, #0d5240);
+            border: none;
+            border-radius: 30px;
+            padding: 7px 16px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .save-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #06d6a0;
+        }
+
+        .auto-click-wrapper {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .auto-click-btn {
+            background: linear-gradient(135deg, #ff6b9d, #c77dff);
+            border: none;
+            border-radius: 60px;
+            padding: 0.9rem 2.2rem;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        .auto-click-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 45px rgba(255, 107, 157, 0.8);
+        }
+        .auto-click-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+        .auto-status {
+            display: block;
+            margin-top: 8px;
+            color: #ffd166;
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-height: 20px;
+        }
+
+        /* DASHBOARD */
+        .click-dashboard {
+            background: rgba(40, 20, 70, 0.6);
+            border-radius: 50px;
+            padding: 0.7rem 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            border: 1px solid #b47aff66;
+        }
+        .total-clicks {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #f0e2ff;
+        }
+        .total-clicks i {
+            font-size: 1.6rem;
+            color: #ffb3c6;
+        }
+        .click-badge {
+            background: #1a0b2ecc;
+            padding: 6px 22px;
+            border-radius: 50px;
+            border: 1px solid #ffd166;
+        }
+        .click-badge span {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #ffd166;
+            margin-left: 8px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            color: #cbb2ff;
+            border-top: 1px solid #b47aff66;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+        }
+        .reset-link {
+            background: none;
+            border: 1.5px solid #e0aaff;
+            padding: 7px 18px;
+            border-radius: 50px;
+            color: #f0d6ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .reset-link:hover {
+            background: #b47aff30;
+            border-color: #ffd166;
+            color: #ffeaaf;
+        }
+
+        @media (max-width: 650px) {
+            .offer-card {
+                padding: 1.2rem 1rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .link-pair-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .link-card {
+                max-width: 100%;
+                min-width: auto;
+                width: 100%;
+            }
+            .tab-dot {
+                width: 26px;
+                height: 26px;
+                font-size: 0.6rem;
+            }
+            .tab-dot.active {
+                font-size: 0.7rem;
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offer-card">
+        <h1><i class="fas fa-crown"></i> JulyOffersMoons <i class="fas fa-bolt"></i></h1>
+        <div class="sub-head">
+            <i class="fas fa-fire-flame-curved"></i> 50 PREMIUM LINKS · 25 TABS <span class="badge">2/TAB</span>
+            <i class="fas fa-gem"></i>
+        </div>
+
+        <!-- SETTINGS PANEL -->
+        <div class="settings-panel">
+            <label for="roundInput">🔄 ROUNDS:</label>
+            <input type="number" id="roundInput" value="1" min="1" max="100" onchange="saveRoundSetting()">
+            <button class="save-btn" onclick="saveRoundSetting()">💾 SAVE</button>
+            <span style="color:#06d6a0;font-size:0.8rem;" id="saveConfirm"></span>
+            <span style="color:#b47aff;font-size:0.75rem;">| 🎲 Random tab on load</span>
+        </div>
+
+        <!-- AUTO CLICK -->
+        <div class="auto-click-wrapper">
+            <button class="auto-click-btn" id="autoClickBtn" onclick="startAutoClick()">🚀 START AUTO CLICK</button>
+            <div class="auto-status" id="autoStatus">Ready · <span id="roundDisplay">1</span> round(s) · Random tab each visit</div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div class="click-dashboard">
+            <div class="total-clicks"><i class="fas fa-chart-pie"></i><span>🔥 TOTAL CLAIMS</span></div>
+            <div class="click-badge"><i class="fas fa-fingerprint"></i> <span id="globalCounter">0</span></div>
+        </div>
+
+        <!-- TAB NAVIGATOR -->
+        <div class="tab-indicator-row">
+            <button class="tab-nav-arrow" onclick="prevTab()" title="Previous Tab"><i class="fas fa-chevron-left"></i></button>
+            <div class="tab-dots" id="tabDots"></div>
+            <button class="tab-nav-arrow" onclick="nextTab()" title="Next Tab"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="current-tab-info">
+            <span>📑 TAB <b id="currentTabLabel">1</b> / 25 <span class="random-badge" id="randomIndicator">🎲 RANDOM</span></span>
+        </div>
+
+        <!-- 2 LINK CARDS -->
+        <div class="link-pair-container" id="linkPair"></div>
+
+        <div class="card-footer">
+            <span><i class="far fa-clock"></i> 50 active links · 25 tabs</span>
+            <div class="reset-link" onclick="resetAllCounters()"><i class="fas fa-arrows-rotate"></i> reset counters</div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA: 50 LINKS ====================
+        const allLinks = [
+            { url: "https://socialconventcontext.com/pfs0wmzs8?key=fdf036dcf195571d2ad8c134e740fad4", icon: "fa-bolt",
+                label: "LUNAR OFFER 1" },
+            { url: "https://socialconventcontext.com/pgb3awn5?key=45ef8ded5d8e1afe3e0e0a70e25f1d53", icon: "fa-rocket",
+                label: "MOON ROCKET" },
+            { url: "https://socialconventcontext.com/zh5duc66?key=3df0481fbabda80146d388a5b8558a13", icon: "fa-gift",
+                label: "STAR GIFT" },
+            { url: "https://socialconventcontext.com/ekwrq81cja?key=dc1f295e968e404e3cf30073cdb98006", icon: "fa-star",
+                label: "ECLIPSE PRIZE" },
+            { url: "https://socialconventcontext.com/tiu1nsh9b?key=4d815bc660d5f718ff832751143503dc", icon: "fa-fire",
+                label: "COSMIC SALE" },
+            { url: "https://socialconventcontext.com/zb2p2qp1pq?key=4050cbfcaf022ae40ddfe5f4a6aa8771", icon: "fa-umbrella-beach",
+                label: "NEBULA VIBE" },
+            { url: "https://socialconventcontext.com/zepxbpue?key=79b029e0d0e977811eefd88d7aac13b3", icon: "fa-trophy",
+                label: "ORBIT WIN" },
+            { url: "https://socialconventcontext.com/vmq6dpw8f?key=3ef8b75d808f08e972ff1eaeabcde2af", icon: "fa-wallet",
+                label: "STELLAR CASH" },
+            { url: "https://socialconventcontext.com/zik02m0a?key=a9361736ed954d29838d6edd49234ef9", icon: "fa-gamepad",
+                label: "ASTRO LOOT" },
+            { url: "https://socialconventcontext.com/gm4n33jb?key=0f2e76d243474272d29daf7ccd9d03d7", icon: "fa-pizza-slice",
+                label: "GALACTIC FEAST" },
+            { url: "https://socialconventcontext.com/p13ds6uj9?key=5c64f6c3986c8f6fff8ee9e1db1e88a8", icon: "fa-plane",
+                label: "VOYAGER BONUS" },
+            { url: "https://socialconventcontext.com/s6zipwi6?key=aca7c5a7c2ca6fcce4682ac8b74ad49b", icon: "fa-fire-alt",
+                label: "SOLAR FLARE" },
+            { url: "https://socialconventcontext.com/k3pmnc3pgs?key=d32fa9e562993ab1e618d20619724664", icon: "fa-magic",
+                label: "METEOR MAGIC" },
+            { url: "https://socialconventcontext.com/k5f5m0p3?key=e7fe75270e35d7e8371a856023daa6f5", icon: "fa-magic",
+                label: "COMET CHARM" },
+            { url: "https://socialconventcontext.com/gz9bf5hpy8?key=e4170d846f94214ffcb9cff98edae172", icon: "fa-gem",
+                label: "QUASAR GEM" },
+            { url: "https://socialconventcontext.com/igmfrwrr3j?key=a870ef04b5788574b53cc4ba36b45203", icon: "fa-diamond",
+                label: "PULSAR DIAMOND" },
+            { url: "https://socialconventcontext.com/f9r76y904x?key=473f8ee727633bf415124c58f86e9af0", icon: "fa-diamond",
+                label: "WHITE DWARF" },
+            { url: "https://socialconventcontext.com/i9zgi0je?key=a8f872ff0c8b78b20ea01ea6a5516029", icon: "fa-gift",
+                label: "MYSTERY MOON" },
+            { url: "https://socialconventcontext.com/zd054dp2xw?key=27f6a4205c3c49eff80dd20389ebef6c", icon: "fa-crown",
+                label: "IMPERIAL STAR" },
+            { url: "https://socialconventcontext.com/uw30y043em?key=d8f3a7483a1016ad2fb31b01dc786e60", icon: "fa-crown",
+                label: "REGAL NEBULA" },
+            { url: "https://socialconventcontext.com/hvusfm4vcq?key=7a000b12f767d49aca98e7dc561bcf0a", icon: "fa-crown",
+                label: "GALAXY VIP" },
+            { url: "https://socialconventcontext.com/dj4ix9cyst?key=4500b94cc513594461093a061d387f9d", icon: "fa-coffee",
+                label: "COSMIC BREW" },
+            { url: "https://socialconventcontext.com/u1k4pu4x?key=613281ca912ce65d587c9dc3c7f80ab5", icon: "fa-car",
+                label: "LIGHTSPEED CAR" },
+            { url: "https://socialconventcontext.com/t8jxwzbm4?key=dfc539525822272f54d441cecd9e4faa", icon: "fa-motorcycle",
+                label: "NITRO BIKE" },
+            { url: "https://socialconventcontext.com/gr1sb5qrsj?key=8964a92567770daba33236cdc2f178c3", icon: "fa-home",
+                label: "MOON BASE" },
+            { url: "https://socialconventcontext.com/rwbhvxa6tg?key=c28fbe6d03b63638f1f413c65ea2f1cf", icon: "fa-clock",
+                label: "TIME WARP" },
+            { url: "https://socialconventcontext.com/nzv3c1gtf6?key=1ae90aefc0daf77df33f86929da9d92e", icon: "fa-car-side",
+                label: "PLASMA DRIVE" },
+            { url: "https://socialconventcontext.com/sk82igsc0?key=b7bc2d660d3f7d9f2384d3a0e7c4a8a6", icon: "fa-gem",
+                label: "LUNAR GEM" },
+            { url: "https://socialconventcontext.com/qywh13gxu?key=d449bfd9b456990cf383e2810fc5ee93", icon: "fa-coins",
+                label: "STARDUST COINS" },
+            { url: "https://socialconventcontext.com/wzz0c9wtn?key=d4c6b90b84629e45cbc4cb4b75d10439", icon: "fa-bitcoin",
+                label: "MOONCOIN" },
+            { url: "https://socialconventcontext.com/zpvx7wpe?key=7c25639f5d797f47b11472310aace46b", icon: "fa-home",
+                label: "SPACE STATION" },
+            { url: "https://socialconventcontext.com/aas322jv3z?key=ebdb34279fbb4e7832c76c787871b406", icon: "fa-mug-hot",
+                label: "ZERO G LATTE" },
+            { url: "https://socialconventcontext.com/fwby4fj9g?key=9e3b176aa76200dd1ba68e6b6eb07c8a", icon: "fa-mug-hot",
+                label: "ASTRO MOCHA" },
+            { url: "https://socialconventcontext.com/ar8jq03w?key=c8e28f5f9e2ce64b6ad05918b5ce3319", icon: "fa-car",
+                label: "ROVER ELITE" },
+            { url: "https://socialconventcontext.com/utmbinux?key=59b52fef556368d6742f595602f5de0a", icon: "fa-mug-hot",
+                label: "MARTIAN CAFE" },
+            { url: "https://socialconventcontext.com/u5cyq96t5?key=0715a337e77b95131fd9ce115d7b9c83", icon: "fa-mobile-alt",
+                label: "QUANTUM PHONE" },
+            { url: "https://socialconventcontext.com/bh71zj2qi?key=adba9aa15ae3c469727ae6c57319b309", icon: "fa-laptop",
+                label: "HOLO LAPTOP" },
+            { url: "https://socialconventcontext.com/v5vsdg17?key=341cab7bc2a9571bf8ae0ac5256287c8", icon: "fa-headphones",
+                label: "SONIC WAVES" },
+            { url: "https://socialconventcontext.com/hug5w6u2p8?key=1caaa30210165b89eb11caf8dd93217e", icon: "fa-tv",
+                label: "PLASMA TV" },
+            { url: "https://socialconventcontext.com/f9ctne777h?key=2da53ecd2acfb6154c0540fd528f2768", icon: "fa-gift",
+                label: "FINAL BONUS" },
+            { url: "https://socialconventcontext.com/m66yjxxxr?key=4db34c1f02f29a48adeeb67d365aeae8", icon: "fa-star",
+                label: "EXTRA STAR 1" },
+            { url: "https://socialconventcontext.com/kj0vk5g2e?key=cdddc42b9f14cc8961cd80e37f0f2d00", icon: "fa-gem",
+                label: "EXTRA GEM 2" },
+            { url: "https://socialconventcontext.com/washsbz1yf?key=1e2a8504f6f5f392275144ad50daebe3", icon: "fa-rocket",
+                label: "SUPER NOVA" },
+            { url: "https://socialconventcontext.com/kj0vk5g2e?key=cdddc42b9f14cc8961cd80e37f0f2d00", icon: "fa-bolt",
+                label: "HYPER DRIVE" },
+            { url: "https://socialconventcontext.com/w808p4rd?key=30f0b83ebaf6a228d2ef677a26e8aab4", icon: "fa-globe",
+                label: "TERRA FIRMA" },
+            { url: "https://socialconventcontext.com/eh47523ye?key=15665bb940ad062b8c87d6be9cbbe300", icon: "fa-satellite",
+                label: "SAT RING" },
+            { url: "https://socialconventcontext.com/zdxgs5m1fd?key=2597bccd3d7195dd077bed27d3350480", icon: "fa-user-astronaut",
+                label: "ASTRO DEAL" },
+            { url: "https://socialconventcontext.com/dynz0xuu9?key=d7961ef4efd50f520a8f62e4b340be07", icon: "fa-meteor",
+                label: "METEORITE" },
+            { url: "https://socialconventcontext.com/czi0uxvv?key=55201a65fa6f26e7d08584ea7f30dbf9", icon: "fa-moon",
+                label: "FULL MOON" },
+            { url: "https://socialconventcontext.com/czi0uxvv?key=55201a65fa6f26e7d08584ea7f30dbf9", icon: "fa-star",
+                label: "CRESCENT BAY" }
+        ];
+
+        // ==================== BUILD TABS (25 tabs, 2 links each) ====================
+        const TABS_TOTAL = 25;
+        const tabs = []; // tabs[i] = [linkObj1, linkObj2]
+        for (let i = 0; i < TABS_TOTAL; i++) {
+            tabs.push([allLinks[i * 2], allLinks[i * 2 + 1]]);
+        }
+
+        // ==================== STATE ====================
+        // click counts per link index (0-49)
+        let clickCounts = new Array(50).fill(0);
+        const STORE_KEY = 'july_offers_moons_50_v1';
+        const ROUNDS_KEY = 'auto_rounds_july_v1';
+
+        let currentTab = 0; // 0-indexed (0-24)
+        let running = false;
+
+        // ==================== LOCAL STORAGE ====================
+        function loadCounts() {
+            try {
+                const s = localStorage.getItem(STORE_KEY);
+                if (s) {
+                    const p = JSON.parse(s);
+                    if (Array.isArray(p) && p.length === 50) clickCounts = p;
+                }
+            } catch (e) {}
+        }
+
+        function saveCounts() {
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(clickCounts)); } catch (e) {}
+        }
+
+        function totalClicks() {
+            return clickCounts.reduce((a, b) => a + b, 0);
+        }
+
+        function resetAllCounters() {
+            clickCounts = new Array(50).fill(0);
+            saveCounts();
+            refreshAll();
+        }
+
+        // ==================== ROUNDS ====================
+        function getRounds() {
+            try {
+                const s = localStorage.getItem(ROUNDS_KEY);
+                return s ? parseInt(s) : 1;
+            } catch (e) { return 1; }
+        }
+
+        function saveRoundSetting() {
+            const inp = document.getElementById('roundInput');
+            const cf = document.getElementById('saveConfirm');
+            let v = parseInt(inp.value);
+            if (isNaN(v) || v < 1) v = 1;
+            if (v > 100) v = 100;
+            inp.value = v;
+            localStorage.setItem(ROUNDS_KEY, v);
+            document.getElementById('roundDisplay').innerText = v;
+            cf.innerText = '✅ Saved: ' + v + ' round(s)';
+            setTimeout(() => cf.innerText = '', 2000);
+        }
+
+        function loadRoundsUI() {
+            const r = getRounds();
+            document.getElementById('roundInput').value = r;
+            document.getElementById('roundDisplay').innerText = r;
+        }
+
+        // ==================== RANDOM TAB ON LOAD ====================
+        function setRandomTab() {
+            currentTab = Math.floor(Math.random() * TABS_TOTAL);
+        }
+
+        // ==================== RENDER ====================
+        function renderTabDots() {
+            const container = document.getElementById('tabDots');
+            container.innerHTML = '';
+            for (let i = 0; i < TABS_TOTAL; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'tab-dot';
+                if (i === currentTab) dot.classList.add('active');
+                // check if any link in this tab has been clicked
+                const idx1 = i * 2;
+                const idx2 = i * 2 + 1;
+                if (clickCounts[idx1] > 0 || clickCounts[idx2] > 0) {
+                    dot.classList.add('used-tab');
+                }
+                dot.textContent = i + 1;
+                dot.title = 'Tab ' + (i + 1);
+                dot.addEventListener('click', () => {
+                    currentTab = i;
+                    refreshAll();
+                });
+                container.appendChild(dot);
+            }
+            document.getElementById('currentTabLabel').textContent = currentTab + 1;
+            document.getElementById('randomIndicator').style.display = 'inline-block';
+        }
+
+        function renderLinkPair() {
+            const container = document.getElementById('linkPair');
+            container.innerHTML = '';
+            const pair = tabs[currentTab];
+            const idx1 = currentTab * 2;
+            const idx2 = currentTab * 2 + 1;
+
+            [ { link: pair[0], idx: idx1 }, { link: pair[1], idx: idx2 } ].forEach((item, pos) => {
+                const card = document.createElement('a');
+                card.className = 'link-card';
+                card.href = item.link.url;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.setAttribute('data-idx', item.idx);
+                if (clickCounts[item.idx] > 0) card.classList.add('clicked-card');
+
+                card.innerHTML = `
+                <span class="card-badge">#${item.idx + 1}</span>
+                <i class="fas ${item.link.icon} card-icon"></i>
+                <span class="card-label">${item.link.label}</span>
+                <span class="card-counter">🔥 ${clickCounts[item.idx]}</span>
+              `;
+
+                card.addEventListener('click', function(e) {
+                    clickCounts[item.idx]++;
+                    saveCounts();
+                    refreshAll();
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        function refreshDashboard() {
+            document.getElementById('globalCounter').textContent = totalClicks();
+        }
+
+        function refreshAll() {
+            renderTabDots();
+            renderLinkPair();
+            refreshDashboard();
+        }
+
+        // ==================== TAB NAVIGATION ====================
+        function prevTab() {
+            currentTab = (currentTab - 1 + TABS_TOTAL) % TABS_TOTAL;
+            refreshAll();
+        }
+
+        function nextTab() {
+            currentTab = (currentTab + 1) % TABS_TOTAL;
+            refreshAll();
+        }
+
+        // ==================== AUTO CLICK ====================
+        function startAutoClick() {
+            if (running) { alert('⚠️ Already running!'); return; }
+
+            const rds = getRounds();
+            const totalClicksNeeded = TABS_TOTAL * rds; // 25 tabs × rounds
+            const st = document.getElementById('autoStatus');
+            const sBtn = document.getElementById('autoClickBtn');
+
+            running = true;
+            sBtn.disabled = true;
+            sBtn.textContent = '⏳ CLICKING...';
+
+            let round = 1;
+            let tabIdx = 0;
+            let clicksDone = 0;
+            const totalAll = totalClicksNeeded;
+
+            st.textContent = '🔄 Round 1/' + rds + ' · Tab 1/25 · 0/' + totalAll;
+
+            const interval = setInterval(() => {
+                if (round > rds) {
+                    clearInterval(interval);
+                    st.textContent = '✅ DONE! ' + clicksDone + ' clicks (' + TABS_TOTAL + '×' + rds +
+                        ')';
+                    sBtn.disabled = false;
+                    sBtn.textContent = '🚀 START AUTO CLICK';
+                    running = false;
+                    refreshAll();
+                    return;
+                }
+
+                if (tabIdx >= TABS_TOTAL) {
+                    round++;
+                    tabIdx = 0;
+                    if (round > rds) return;
+                    st.textContent = '🔄 Round ' + round + '/' + rds + ' · Tab ' + (tabIdx + 1) + '/25 · ' +
+                        clicksDone + '/' + totalAll;
+                    return;
+                }
+
+                // Current tab: pick RANDOM 1 of the 2 links
+                const pair = tabs[tabIdx];
+                const randomPick = Math.random() < 0.5 ? 0 : 1; // 0 or 1
+                const chosenIdx = tabIdx * 2 + randomPick;
+                const url = pair[randomPick].url;
+
+                // Open link
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                // Increment counter
+                clickCounts[chosenIdx]++;
+                saveCounts();
+                clicksDone++;
+
+                // Switch to this tab visually
+                currentTab = tabIdx;
+                refreshAll();
+
+                st.textContent = '🔄 R' + round + '/' + rds + ' · Tab ' + (tabIdx + 1) + '/25 · #' + clicksDone +
+                    '/' + totalAll + ' ✅ (link ' + (randomPick + 1) + ')';
+
+                tabIdx++;
+            }, 2500); // 2.5 sec per tab
+        }
+
+        // ==================== INIT ====================
+        function init() {
+            loadCounts();
+            loadRoundsUI();
+            setRandomTab(); // 🎲 Random tab on every load/refresh
+            refreshAll();
+            console.log('✅ JulyOffersMoons: 50 links · 25 tabs · Random tab on load · Default 1 round');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault();
+                prevTab(); }
+            if (e.key === 'ArrowRight') { e.preventDefault();
+                nextTab(); }
+        });
+
+        init();
+    </script>
+</body>
+</html>
