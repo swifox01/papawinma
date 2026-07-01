@@ -33,12 +33,12 @@
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(170, 120, 255, 0.3) inset, 0 0 50px rgba(138, 43, 226, 0.4);
         }
         h1 {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             background: linear-gradient(135deg, #c77dff, #ff6b9d, #ffd166);
             -webkit-background-clip: text;
             background-clip: text;
@@ -47,7 +47,7 @@
             margin-bottom: 0.2rem;
         }
         h1 i {
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: #e0aaff;
             filter: drop-shadow(0 0 8px #c77dff);
             -webkit-text-fill-color: #e0aaff;
@@ -73,13 +73,37 @@
             color: #ffb3c6;
         }
 
+        .random-indicator-top {
+            text-align: center;
+            margin-bottom: 0.8rem;
+        }
+        .random-badge-large {
+            background: linear-gradient(135deg, #ff9800, #f44336);
+            color: #fff;
+            border-radius: 25px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 10px #ff9800;
+            }
+            50% {
+                box-shadow: 0 0 25px #ff9800, 0 0 35px #f44336;
+            }
+        }
+
         /* TAB INDICATOR */
         .tab-indicator-row {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
             flex-wrap: wrap;
         }
         .tab-nav-arrow {
@@ -102,18 +126,19 @@
         }
         .tab-dots {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             flex-wrap: wrap;
             justify-content: center;
+            max-width: 500px;
         }
         .tab-dot {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: #2a1548;
             border: 1.5px solid #9d4edd55;
             color: #b47aff;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.25s;
@@ -131,7 +156,7 @@
             color: #fff;
             box-shadow: 0 0 18px #ff6b9d;
             transform: scale(1.15);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
         }
         .tab-dot.used-tab {
             border-color: #06d6a0;
@@ -226,77 +251,8 @@
             justify-content: center;
             box-shadow: 0 0 10px #ff6b9d;
         }
-        .random-badge {
-            background: linear-gradient(135deg, #ff9800, #f44336);
-            color: #fff;
-            border-radius: 20px;
-            padding: 4px 14px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            display: inline-block;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0%,
-            100% {
-                box-shadow: 0 0 8px #ff9800;
-            }
-            50% {
-                box-shadow: 0 0 20px #ff9800, 0 0 30px #f44336;
-            }
-        }
 
-        /* CONTROLS */
-        .settings-panel {
-            background: rgba(40, 20, 70, 0.5);
-            border-radius: 20px;
-            padding: 12px 18px;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            border: 1px solid #b47aff44;
-        }
-        .settings-panel label {
-            color: #e0aaff;
-            font-weight: 600;
-            font-size: 0.9rem;
-            white-space: nowrap;
-        }
-        .settings-panel input {
-            width: 60px;
-            padding: 7px 10px;
-            border-radius: 30px;
-            border: 2px solid #c77dff;
-            background: #1a0b2e;
-            color: #ffd166;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-align: center;
-            outline: none;
-        }
-        .settings-panel input:focus {
-            border-color: #ffd166;
-            box-shadow: 0 0 12px #ffd16655;
-        }
-        .save-btn {
-            background: linear-gradient(135deg, #06d6a0, #0d5240);
-            border: none;
-            border-radius: 30px;
-            padding: 7px 16px;
-            color: #fff;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all 0.2s;
-        }
-        .save-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 15px #06d6a0;
-        }
-
+        /* AUTO CLICK */
         .auto-click-wrapper {
             text-align: center;
             margin-bottom: 1rem;
@@ -338,7 +294,7 @@
             background: rgba(40, 20, 70, 0.6);
             border-radius: 50px;
             padding: 0.7rem 1.8rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -400,12 +356,20 @@
             color: #ffeaaf;
         }
 
+        .info-note {
+            text-align: center;
+            color: #b47aff;
+            font-size: 0.75rem;
+            margin-top: -0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
         @media (max-width: 650px) {
             .offer-card {
                 padding: 1.2rem 1rem;
             }
             h1 {
-                font-size: 1.6rem;
+                font-size: 1.5rem;
             }
             .link-pair-container {
                 flex-direction: column;
@@ -417,14 +381,17 @@
                 width: 100%;
             }
             .tab-dot {
-                width: 26px;
-                height: 26px;
+                width: 24px;
+                height: 24px;
                 font-size: 0.6rem;
             }
             .tab-dot.active {
-                font-size: 0.7rem;
-                width: 30px;
-                height: 30px;
+                font-size: 0.65rem;
+                width: 28px;
+                height: 28px;
+            }
+            .tab-dots {
+                gap: 3px;
             }
         }
     </style>
@@ -437,20 +404,16 @@
             <i class="fas fa-gem"></i>
         </div>
 
-        <!-- SETTINGS PANEL -->
-        <div class="settings-panel">
-            <label for="roundInput">🔄 ROUNDS:</label>
-            <input type="number" id="roundInput" value="1" min="1" max="100" onchange="saveRoundSetting()">
-            <button class="save-btn" onclick="saveRoundSetting()">💾 SAVE</button>
-            <span style="color:#06d6a0;font-size:0.8rem;" id="saveConfirm"></span>
-            <span style="color:#b47aff;font-size:0.75rem;">| 🎲 Random tab on load</span>
+        <div class="random-indicator-top">
+            <span class="random-badge-large">🎲 RANDOM TAB EVERY VISIT / REFRESH</span>
         </div>
 
         <!-- AUTO CLICK -->
         <div class="auto-click-wrapper">
-            <button class="auto-click-btn" id="autoClickBtn" onclick="startAutoClick()">🚀 START AUTO CLICK</button>
-            <div class="auto-status" id="autoStatus">Ready · <span id="roundDisplay">1</span> round(s) · Random tab each visit</div>
+            <button class="auto-click-btn" id="autoClickBtn" onclick="doSingleRandomClick()">🚀 CLICK RANDOM 1 LINK</button>
+            <div class="auto-status" id="autoStatus">👆 Click button → opens random 1 link from current tab</div>
         </div>
+        <div class="info-note">💡 Only 1 random link opens per click · Not continuous</div>
 
         <!-- DASHBOARD -->
         <div class="click-dashboard">
@@ -465,7 +428,7 @@
             <button class="tab-nav-arrow" onclick="nextTab()" title="Next Tab"><i class="fas fa-chevron-right"></i></button>
         </div>
         <div class="current-tab-info">
-            <span>📑 TAB <b id="currentTabLabel">1</b> / 25 <span class="random-badge" id="randomIndicator">🎲 RANDOM</span></span>
+            <span>📑 TAB <b id="currentTabLabel">1</b> / 25 — 2 links ready</span>
         </div>
 
         <!-- 2 LINK CARDS -->
@@ -584,19 +547,16 @@
 
         // ==================== BUILD TABS (25 tabs, 2 links each) ====================
         const TABS_TOTAL = 25;
-        const tabs = []; // tabs[i] = [linkObj1, linkObj2]
+        const tabs = [];
         for (let i = 0; i < TABS_TOTAL; i++) {
             tabs.push([allLinks[i * 2], allLinks[i * 2 + 1]]);
         }
 
         // ==================== STATE ====================
-        // click counts per link index (0-49)
         let clickCounts = new Array(50).fill(0);
-        const STORE_KEY = 'july_offers_moons_50_v1';
-        const ROUNDS_KEY = 'auto_rounds_july_v1';
-
-        let currentTab = 0; // 0-indexed (0-24)
-        let running = false;
+        const STORE_KEY = 'july_offers_moons_50_v2';
+        let currentTab = 0;
+        let isClicking = false; // prevent double click
 
         // ==================== LOCAL STORAGE ====================
         function loadCounts() {
@@ -623,33 +583,6 @@
             refreshAll();
         }
 
-        // ==================== ROUNDS ====================
-        function getRounds() {
-            try {
-                const s = localStorage.getItem(ROUNDS_KEY);
-                return s ? parseInt(s) : 1;
-            } catch (e) { return 1; }
-        }
-
-        function saveRoundSetting() {
-            const inp = document.getElementById('roundInput');
-            const cf = document.getElementById('saveConfirm');
-            let v = parseInt(inp.value);
-            if (isNaN(v) || v < 1) v = 1;
-            if (v > 100) v = 100;
-            inp.value = v;
-            localStorage.setItem(ROUNDS_KEY, v);
-            document.getElementById('roundDisplay').innerText = v;
-            cf.innerText = '✅ Saved: ' + v + ' round(s)';
-            setTimeout(() => cf.innerText = '', 2000);
-        }
-
-        function loadRoundsUI() {
-            const r = getRounds();
-            document.getElementById('roundInput').value = r;
-            document.getElementById('roundDisplay').innerText = r;
-        }
-
         // ==================== RANDOM TAB ON LOAD ====================
         function setRandomTab() {
             currentTab = Math.floor(Math.random() * TABS_TOTAL);
@@ -663,7 +596,6 @@
                 const dot = document.createElement('div');
                 dot.className = 'tab-dot';
                 if (i === currentTab) dot.classList.add('active');
-                // check if any link in this tab has been clicked
                 const idx1 = i * 2;
                 const idx2 = i * 2 + 1;
                 if (clickCounts[idx1] > 0 || clickCounts[idx2] > 0) {
@@ -678,7 +610,6 @@
                 container.appendChild(dot);
             }
             document.getElementById('currentTabLabel').textContent = currentTab + 1;
-            document.getElementById('randomIndicator').style.display = 'inline-block';
         }
 
         function renderLinkPair() {
@@ -688,7 +619,7 @@
             const idx1 = currentTab * 2;
             const idx2 = currentTab * 2 + 1;
 
-            [ { link: pair[0], idx: idx1 }, { link: pair[1], idx: idx2 } ].forEach((item, pos) => {
+            [{ link: pair[0], idx: idx1 }, { link: pair[1], idx: idx2 }].forEach((item) => {
                 const card = document.createElement('a');
                 card.className = 'link-card';
                 card.href = item.link.url;
@@ -735,85 +666,57 @@
             refreshAll();
         }
 
-        // ==================== AUTO CLICK ====================
-        function startAutoClick() {
-            if (running) { alert('⚠️ Already running!'); return; }
+        // ==================== SINGLE RANDOM CLICK (ONLY 1 LINK) ====================
+        function doSingleRandomClick() {
+            if (isClicking) {
+                document.getElementById('autoStatus').textContent = '⏳ Please wait...';
+                return;
+            }
 
-            const rds = getRounds();
-            const totalClicksNeeded = TABS_TOTAL * rds; // 25 tabs × rounds
+            isClicking = true;
+            const btn = document.getElementById('autoClickBtn');
             const st = document.getElementById('autoStatus');
-            const sBtn = document.getElementById('autoClickBtn');
+            btn.disabled = true;
+            btn.textContent = '⏳ OPENING...';
 
-            running = true;
-            sBtn.disabled = true;
-            sBtn.textContent = '⏳ CLICKING...';
+            // Pick random 1 link from current tab (2 links)
+            const pair = tabs[currentTab];
+            const randomPick = Math.random() < 0.5 ? 0 : 1;
+            const chosenIdx = currentTab * 2 + randomPick;
+            const chosenLink = pair[randomPick];
 
-            let round = 1;
-            let tabIdx = 0;
-            let clicksDone = 0;
-            const totalAll = totalClicksNeeded;
+            st.textContent = '🎲 Opening: ' + chosenLink.label + ' (Link #' + (chosenIdx + 1) + ')';
 
-            st.textContent = '🔄 Round 1/' + rds + ' · Tab 1/25 · 0/' + totalAll;
+            // Open the link
+            const a = document.createElement('a');
+            a.href = chosenLink.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
 
-            const interval = setInterval(() => {
-                if (round > rds) {
-                    clearInterval(interval);
-                    st.textContent = '✅ DONE! ' + clicksDone + ' clicks (' + TABS_TOTAL + '×' + rds +
-                        ')';
-                    sBtn.disabled = false;
-                    sBtn.textContent = '🚀 START AUTO CLICK';
-                    running = false;
-                    refreshAll();
-                    return;
-                }
+            // Increment counter
+            clickCounts[chosenIdx]++;
+            saveCounts();
+            refreshAll();
 
-                if (tabIdx >= TABS_TOTAL) {
-                    round++;
-                    tabIdx = 0;
-                    if (round > rds) return;
-                    st.textContent = '🔄 Round ' + round + '/' + rds + ' · Tab ' + (tabIdx + 1) + '/25 · ' +
-                        clicksDone + '/' + totalAll;
-                    return;
-                }
-
-                // Current tab: pick RANDOM 1 of the 2 links
-                const pair = tabs[tabIdx];
-                const randomPick = Math.random() < 0.5 ? 0 : 1; // 0 or 1
-                const chosenIdx = tabIdx * 2 + randomPick;
-                const url = pair[randomPick].url;
-
-                // Open link
-                const a = document.createElement('a');
-                a.href = url;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-
-                // Increment counter
-                clickCounts[chosenIdx]++;
-                saveCounts();
-                clicksDone++;
-
-                // Switch to this tab visually
-                currentTab = tabIdx;
-                refreshAll();
-
-                st.textContent = '🔄 R' + round + '/' + rds + ' · Tab ' + (tabIdx + 1) + '/25 · #' + clicksDone +
-                    '/' + totalAll + ' ✅ (link ' + (randomPick + 1) + ')';
-
-                tabIdx++;
-            }, 2500); // 2.5 sec per tab
+            // After 1.5 sec, re-enable button
+            setTimeout(() => {
+                st.textContent = '✅ Opened: ' + chosenLink.label + ' (Link #' + (chosenIdx + 1) +
+                    ') · Total: ' + totalClicks();
+                btn.disabled = false;
+                btn.textContent = '🚀 CLICK RANDOM 1 LINK';
+                isClicking = false;
+            }, 1500);
         }
 
         // ==================== INIT ====================
         function init() {
             loadCounts();
-            loadRoundsUI();
-            setRandomTab(); // 🎲 Random tab on every load/refresh
+            setRandomTab();
             refreshAll();
-            console.log('✅ JulyOffersMoons: 50 links · 25 tabs · Random tab on load · Default 1 round');
+            console.log('✅ JulyOffersMoons: 50 links · 25 tabs · Random tab on load · Single random click only');
         }
 
         // Keyboard navigation
@@ -822,6 +725,8 @@
                 prevTab(); }
             if (e.key === 'ArrowRight') { e.preventDefault();
                 nextTab(); }
+            if (e.key === 'Enter' && !isClicking) { e.preventDefault();
+                doSingleRandomClick(); }
         });
 
         init();
